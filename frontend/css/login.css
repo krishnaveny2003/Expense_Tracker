@@ -1,0 +1,92 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    linear-gradient(rgba(233,255,243,0.88),
+    rgba(244,255,249,0.88)),
+
+    url("C:\Users\user\Desktop\Expense_Tracker\background_image.png");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+.login-box{
+    width:400px;
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(8px);
+
+    padding:40px;
+    border-radius:20px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,0.12);
+
+    border:1px solid rgba(255,255,255,0.4);
+}
+
+.login-box h1{
+    text-align:center;
+    margin-bottom:30px;
+    color:#16a34a;
+}
+
+.input-box{
+    margin-bottom:20px;
+}
+
+.input-box label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:500;
+}
+
+.input-box input{
+    width:100%;
+    padding:14px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    outline:none;
+    transition:0.3s;
+}
+
+.input-box input:focus{
+    border-color:#16a34a;
+    box-shadow:0 0 8px rgba(22,163,74,0.2);
+}
+
+.login-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    background:#16a34a;
+    color:white;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.login-btn:hover{
+    background:#15803d;
+}
+
+.bottom-text{
+    text-align:center;
+    margin-top:20px;
+}
+
+.bottom-text a{
+    color:#16a34a;
+    font-weight:600;
+}

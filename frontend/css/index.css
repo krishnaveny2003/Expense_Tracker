@@ -1,0 +1,284 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+
+    background:
+
+    linear-gradient(
+    rgba(233,255,243,0.92),
+    rgba(244,255,249,0.92)
+    ),
+
+    url("C:\Users\user\Desktop\Expense_Tracker\background_image.png");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    background-repeat:no-repeat;
+
+    color:#1f3729;
+}
+
+a{text-decoration:none;}
+
+/* ================= NAVBAR ================= */
+
+nav{
+    width:100%;
+    padding:18px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:white;
+    box-shadow:0 4px 20px rgba(0,0,0,0.06);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:700;
+    color:#16a34a;
+}
+
+.nav-links{
+    display:flex;
+    gap:28px;
+}
+
+.nav-links a{
+    color:#374151;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#16a34a;
+}
+
+.nav-buttons{
+    display:flex;
+    gap:12px;
+}
+
+.btn{
+    padding:9px 18px;
+    border-radius:10px;
+    font-size:14px;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.login-btn{
+    border:2px solid #16a34a;
+    color:#16a34a;
+    background:white;
+}
+
+.login-btn:hover{
+    background:#16a34a;
+    color:white;
+}
+
+.register-btn{
+    background:#16a34a;
+    color:white;
+}
+
+.register-btn:hover{
+    background:#15803d;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    width:100%;
+    min-height:90vh;
+    padding:80px 8%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:40px;
+}
+
+.hero-text{
+    flex:1;
+}
+
+.hero-text h1{
+    font-size:58px;
+    line-height:1.15;
+    margin-bottom:20px;
+}
+
+.hero-text span{
+    color:#16a34a;
+}
+
+.hero-text p{
+    font-size:17px;
+    color:#4b5563;
+    margin-bottom:30px;
+    line-height:1.7;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:15px;
+}
+
+.hero-buttons a{
+    padding:13px 26px;
+    border-radius:10px;
+    font-weight:500;
+}
+
+.start-btn{
+    background:#16a34a;
+    color:white;
+}
+
+.start-btn:hover{
+    background:#15803d;
+}
+
+.learn-btn{
+    border:2px solid #16a34a;
+    color:#16a34a;
+}
+
+.learn-btn:hover{
+    background:#16a34a;
+    color:white;
+}
+
+.hero-image{
+    flex:1;
+    text-align:center;
+}
+
+.hero-image img{
+    width:100%;
+    max-width:420px;
+    border-radius:25px;
+    transition:0.4s ease;
+    cursor:pointer;
+
+    filter:
+    drop-shadow(0 15px 25px rgba(0,0,0,0.15))
+    brightness(100%)
+    saturate(100%);
+}
+
+/* Hover Effect */
+
+.hero-image img:hover{
+
+    transform:scale(1.03);
+
+    filter:
+    drop-shadow(0 20px 35px rgba(22,163,74,0.45))
+    brightness(110%)
+    saturate(150%);
+
+}
+
+/* ================= FEATURES ================= */
+
+.features{
+    padding:80px 8%;
+    text-align:center;
+}
+
+.features h2{
+    font-size:38px;
+    margin-bottom:10px;
+    color:#111827;
+}
+
+.features p{
+    color:#6b7280;
+    margin-bottom:45px;
+}
+
+.feature-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.feature-card{
+    background:rgba(255,255,255,0.88);
+    backdrop-filter:blur(6px);
+    padding:35px 25px;
+    border-radius:16px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.06);
+    transition:0.3s;
+    border:1px solid #ecfdf5;
+}
+
+.feature-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 30px rgba(0,0,0,0.1);
+}
+
+.feature-card i{
+    font-size:42px;
+    color:#16a34a;
+    margin-bottom:18px;
+}
+
+.feature-card h3{
+    margin-bottom:10px;
+}
+
+.feature-card p{
+    font-size:14px;
+    color:#6b7280;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#0f172a;
+    color:white;
+    padding:25px 8%;
+    text-align:center;
+    margin-top:60px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+.hero{
+    flex-direction:column;
+    text-align:center;
+}
+
+.hero-text h1{
+    font-size:40px;
+}
+
+.hero-buttons{
+    justify-content:center;
+}
+
+nav{
+    flex-direction:column;
+    gap:15px;
+}
+
+.nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+}
