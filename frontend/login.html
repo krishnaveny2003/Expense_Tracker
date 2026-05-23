@@ -1,43 +1,75 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Login</title>
-<link href="C:\Users\user\Desktop\Expense_Tracker\frontend\css\login.css" rel="stylesheet">
+
+<link rel="stylesheet" href="css/login.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
 </head>
 <body>
 
-<div class="login-box">
+<div class="container">
 
-    <h1>Login</h1>
+    <!-- LEFT SIDE IMAGE -->
 
-    <form>
+    <div class="left-side">
 
-        <div class="input-box">
-            <label>Email</label>
-            <input type="email" placeholder="Enter your email">
+        <div class="overlay">
+
+            <img src="C:\Users\user\Desktop\Expense_Tracker\logo.jpg" alt="Logo">
+
         </div>
 
-        <div class="input-box">
-            <label>Password</label>
-            <input type="password" placeholder="Enter your password">
+    </div>
+
+    <!-- RIGHT SIDE LOGIN FORM -->
+
+    <div class="right-side">
+
+        <div class="login-box">
+
+            <div class="login-logo">
+
+                <img src="C:\Users\user\Desktop\Expense_Tracker\logo.jpg" alt="Logo">
+
+                <h1>Login</h1>
+
+            </div>
+
+            <form>
+
+                <div class="input-box">
+                    <label>Email</label>
+                    <input type="email" placeholder="Enter your email">
+                </div>
+
+                <div class="input-box">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter your password">
+                </div>
+
+                <div class="forgot-password">
+                    <a href="forgot-password.html">Forgot Password?</a>
+                </div>
+
+                <button class="login-btn">Login</button>
+
+            </form>
+
+            <div class="bottom-text">
+                <p>Don't have an account?
+                <a href="register.html">Register</a></p>
+            </div>
+
         </div>
 
-        <button class="login-btn">Login</button>
-
-    </form>
-
-    <div class="bottom-text">
-        <p>Don't have an account? <a href="#">Register</a></p>
     </div>
 
 </div>
 
 </body>
 </html>
-
-
-
-

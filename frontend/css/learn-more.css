@@ -64,8 +64,8 @@ nav{
     margin-top:50px;
 }
 
-.idea-card{
-    background:white;
+.idea-card1,.idea-card2,.idea-card3,.idea-card4{
+    background:#1ca74f;
     padding:30px;
     border-radius:18px;
     box-shadow:0 10px 25px rgba(0,0,0,0.08);
@@ -86,9 +86,9 @@ nav{
     margin-bottom:15px;
 }
 
-.idea-card p{
+.idea-card1 p,.idea-card2 p,.idea-card3 p,.idea-card4 p{
     font-size:15px;
-    color:#6b7280;
+    color:#FFFFFF;
 }
 
 footer{

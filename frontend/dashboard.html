@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker Dashboard</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo-section">
+            <div class="logo-icon">
+                <i class="fa-solid fa-wallet"></i>
+            </div>
+
+            <div>
+                <h2>ExpenseTracker</h2>
+                <p>Smart Finance</p>
+            </div>
+        </div>
+
+        <ul class="menu">
+
+            <li class="active">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                <span>Transactions</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Analytics</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-piggy-bank"></i>
+                <span>Savings</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-credit-card"></i>
+                <span>Payments</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </li>
+
+        </ul>
+
+        <div class="sidebar-card">
+            <h3>Monthly Saving Goal</h3>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <p>75% Completed</p>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <!-- Top Navbar -->
+
+        <div class="top-bar">
+
+            <div>
+                <h1>Financial Dashboard</h1>
+                <p>Track your expenses and savings easily</p>
+            </div>
+
+            <div class="top-actions">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search transactions...">
+                </div>
+
+                <button class="notification-btn">
+                    <i class="fa-solid fa-bell"></i>
+                </button>
+
+                <button class="add-btn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Expense
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Statistic Cards -->
+
+        <section class="cards-grid">
+
+            <div class="dashboard-card">
+
+                <div class="card-top">
+                    <div class="card-icon expense">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                    </div>
+
+                    <span class="card-badge red">+12%</span>
+                </div>
+
+                <h3>Total Expenses</h3>
+                <h2>$2,450</h2>
+                <p>This month expenses increased</p>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <div class="card-top">
+                    <div class="card-icon saving">
+                        <i class="fa-solid fa-piggy-bank"></i>
+                    </div>
+
+                    <span class="card-badge green">+8%</span>
+                </div>
+
+                <h3>Total Savings</h3>
+                <h2>$1,120</h2>
+                <p>You saved more than last month</p>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <div class="card-top">
+                    <div class="card-icon budget">
+                        <i class="fa-solid fa-chart-column"></i>
+                    </div>
+
+                    <span class="card-badge blue">90%</span>
+                </div>
+
+                <h3>Monthly Budget</h3>
+                <h2>$3,000</h2>
+                <p>Budget usage this month</p>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <div class="card-top">
+                    <div class="card-icon income">
+                        <i class="fa-solid fa-sack-dollar"></i>
+                    </div>
+
+                    <span class="card-badge purple">+22%</span>
+                </div>
+
+                <h3>Total Income</h3>
+                <h2>$5,600</h2>
+                <p>Your income is growing</p>
+
+            </div>
+
+        </section>
+
+        <!-- Charts -->
+
+        <section class="chart-grid">
+
+            <div class="chart-card large-chart">
+
+                <div class="section-header">
+                    <h2>Expense Analytics</h2>
+                    <button class="view-btn">View Report</button>
+                </div>
+
+                <canvas id="expenseChart"></canvas>
+
+            </div>
+
+            <div class="chart-card">
+
+                <div class="section-header">
+                    <h2>Category Breakdown</h2>
+                </div>
+
+                <canvas id="pieChart"></canvas>
+
+            </div>
+
+        </section>
+
+        <!-- Bottom Section -->
+
+        <section class="bottom-grid">
+
+            <!-- Recent Transactions -->
+
+            <div class="transactions-card">
+
+                <div class="section-header">
+                    <h2>Recent Transactions</h2>
+                    <button class="view-btn">See All</button>
+                </div>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>
+                                <div class="table-category">
+                                    <div class="mini-icon food">
+                                        <i class="fa-solid fa-burger"></i>
+                                    </div>
+                                    Food
+                                </div>
+                            </td>
+
+                            <td>15 May 2026</td>
+                            <td>$25</td>
+                            <td><span class="status completed">Completed</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="table-category">
+                                    <div class="mini-icon travel">
+                                        <i class="fa-solid fa-car"></i>
+                                    </div>
+                                    Transport
+                                </div>
+                            </td>
+
+                            <td>14 May 2026</td>
+                            <td>$12</td>
+                            <td><span class="status completed">Completed</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="table-category">
+                                    <div class="mini-icon shopping">
+                                        <i class="fa-solid fa-bag-shopping"></i>
+                                    </div>
+                                    Shopping
+                                </div>
+                            </td>
+
+                            <td>13 May 2026</td>
+                            <td>$85</td>
+                            <td><span class="status pending">Pending</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="table-category">
+                                    <div class="mini-icon entertainment">
+                                        <i class="fa-solid fa-film"></i>
+                                    </div>
+                                    Entertainment
+                                </div>
+                            </td>
+
+                            <td>12 May 2026</td>
+                            <td>$45</td>
+                            <td><span class="status completed">Completed</span></td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Quick Actions -->
+
+            <div class="quick-card">
+
+                <div class="section-header">
+                    <h2>Quick Actions</h2>
+                </div>
+
+                <div class="quick-actions">
+
+                    <div class="quick-box">
+                        <i class="fa-solid fa-plus"></i>
+                        <p>Add Expense</p>
+                    </div>
+
+                    <div class="quick-box">
+                        <i class="fa-solid fa-wallet"></i>
+                        <p>Add Income</p>
+                    </div>
+
+                    <div class="quick-box">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <p>Reports</p>
+                    </div>
+
+                    <div class="quick-box">
+                        <i class="fa-solid fa-file-export"></i>
+                        <p>Export</p>
+                    </div>
+
+                </div>
+
+                <div class="goal-box">
+                    <h3>Saving Goal</h3>
+                    <h1>$5,000</h1>
+                    <p>Current Progress : $3,750</p>
+
+                    <div class="progress-bar second-progress">
+                        <div class="progress-fill second-fill"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="css/js/chart.js"></script>
+
+</body>
+</html>
+
+
