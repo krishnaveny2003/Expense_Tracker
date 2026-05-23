@@ -20,19 +20,21 @@ body {
 
 .sidebar {
     width: 280px;
-    background: #111827;
-    color: white;
+    background: #033515; /* Green background */
+    color: white; /* White text */
     padding: 30px 20px;
     display: flex;
     flex-direction: column;
+     height: 100vh;
     justify-content: space-between;
 }
 
 .logo-section {
     display: flex;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 40px;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 15px;
+    margin-bottom: 15px;
 }
 
 .logo-icon {
@@ -46,6 +48,34 @@ body {
     font-size: 22px;
 }
 
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+/* Logo Image */
+.logo-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+/* Text styling (optional improvement) */
+.logo-section h2 {
+    font-size: 20px;
+    margin: 0;
+    color: white;
+}
+
+.logo-section p {
+    font-size: 12px;
+    margin: 0;
+    opacity: 0.7;
+}
+
 .logo-section h2 {
     font-size: 22px;
 }
@@ -57,8 +87,8 @@ body {
 
 .menu {
     list-style: none;
+    margin-top: -800px;
 }
-
 .menu li {
     display: flex;
     align-items: center;
@@ -72,7 +102,8 @@ body {
 
 .menu li:hover,
 .menu .active {
-    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    background: linear-gradient(135deg, #0b5d1e, #15803d);
+    color: white;
 }
 
 .sidebar-card {
