@@ -27,12 +27,8 @@ body{
     background:
 
     linear-gradient(
-    rgba(22,163,74,0.75),
-    rgba(5,46,22,0.75)
-    );
-
-    url("C:\Users\user\Desktop\Expense_Tracker\background_image.png");
-
+    linear-gradient(rgba(22,163,74,0.75), rgba(5,46,22,0.75)),
+    url("../background_image.png");
     background-size:cover;
     background-position:center;
 
