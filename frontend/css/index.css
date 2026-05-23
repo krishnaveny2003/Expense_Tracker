@@ -15,7 +15,8 @@ body{
     rgba(244,255,249,0.92)
     ),
 
-    url("C:\Users\user\Desktop\Expense_Tracker\background_image.png");
+    url(../background_image.png);
+    
 
     background-size:cover;
     background-position:center;
