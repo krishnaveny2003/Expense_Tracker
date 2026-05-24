@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Transactions</title>
+
+<link rel="stylesheet" href="../css/transactions.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo-section">
+
+            <img src="../images/logo.jpg"
+            alt="Logo"
+            class="logo-img">
+
+            <div class="logo-text">
+
+                <h2>ExpenseTracker</h2>
+
+                <p>Smart Finance</p>
+
+            </div>
+
+        </div>
+
+        <ul class="menu">
+
+            <li>
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-circle-plus"></i>
+                <span>Add Expense</span>
+            </li>
+
+            <li class="active">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                <span>Transactions</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Analytics</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOP -->
+
+        <div class="top-section">
+
+            <div>
+
+                <h1>Recent Transactions</h1>
+
+                <p>
+                    Track all your expenses and payments
+                </p>
+
+            </div>
+
+        </div>
+
+        <section class="summary-grid">
+
+    <!-- TOTAL TRANSACTIONS -->
+
+    <div class="summary-card">
+
+        <div class="summary-top">
+
+            <div class="summary-icon transaction-icon">
+
+                <i class="fa-solid fa-receipt"></i>
+
+            </div>
+
+            <span class="summary-badge orange">
+
+                +12%
+
+            </span>
+
+        </div>
+
+        <h3>Total Transactions</h3>
+
+        <h2 id="totalTransactions">
+
+            12
+
+        </h2>
+
+        <p>
+            More transactions this month
+        </p>
+
+    </div>
+
+    <!-- TOTAL EXPENSE -->
+
+    <div class="summary-card">
+
+        <div class="summary-top">
+
+            <div class="summary-icon expense-icon">
+
+                <i class="fa-solid fa-wallet"></i>
+
+            </div>
+
+            <span class="summary-badge green">
+
+                +8%
+
+            </span>
+
+        </div>
+
+        <h3>Total Expense</h3>
+
+        <h2 id="totalExpense">
+
+            LKR 45,000
+
+        </h2>
+
+        <p>
+            Expenses increased this month
+        </p>
+
+    </div>
+
+    <!-- HIGHEST -->
+
+    <div class="summary-card">
+
+        <div class="summary-top">
+
+            <div class="summary-icon highest-icon">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+            </div>
+
+            <span class="summary-badge blue">
+
+                90%
+
+            </span>
+
+        </div>
+
+        <h3>Highest Expense</h3>
+
+        <h2 id="highestExpense">
+
+            LKR 15,000
+
+        </h2>
+
+        <p>
+            Highest spending category
+        </p>
+
+    </div>
+
+</section>
+
+        <!-- SEARCH -->
+
+        <div class="search-filter">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                type="text"
+                id="searchInput"
+                placeholder="Search transactions...">
+
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Payment</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="transactionTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../js/transactions.js"></script>
+
+</body>
+</html>
