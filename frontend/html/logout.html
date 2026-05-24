@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Logout</title>
+
+<link rel="stylesheet"
+href="../css/logout.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo-section">
+
+            <img src="../images/logo.jpg"
+            alt="Logo"
+            class="logo-img">
+
+            <div class="logo-text">
+
+                <h2>ExpenseTracker</h2>
+
+                <p>Smart Finance</p>
+
+            </div>
+
+        </div>
+
+        <ul class="menu">
+
+            <li>
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-circle-plus"></i>
+                <span>Add Expense</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                <span>Transactions</span>
+            </li>
+
+             <li>
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Savings</span>
+            </li>
+
+             <li>
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Payments</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-gear"></i>
+                <span>Profile</span>
+            </li>
+
+            <li class="active">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="main-content">
+
+        <!-- CONFIRM BOX -->
+
+        <div class="logout-box" id="logoutBox">
+
+            <div class="logout-icon">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+            </div>
+
+            <h1>Logout?</h1>
+
+            <p>
+                Are you sure you want to logout
+                from ExpenseTracker?
+            </p>
+
+            <div class="button-group">
+
+                <button
+                class="cancel-btn"
+                onclick="goBack()">
+
+                    Cancel
+
+                </button>
+
+                <button
+                class="logout-btn"
+                onclick="startLogout()">
+
+                    Yes, Logout
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- ANIMATION -->
+
+        <div class="animation-container"
+        id="animationContainer">
+
+            <div class="door-frame">
+
+                <div class="door">
+
+                    <div class="door-handle"></div>
+
+                </div>
+
+            </div>
+
+            <!-- PERSON -->
+
+            <div class="person">
+
+                <i class="fa-solid fa-person-walking"></i>
+
+            </div>
+
+            <div class="logout-text">
+
+                <h1>Logging Out...</h1>
+
+                <p>
+                    See you again 👋
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../js/logout.js"></script>
+
+</body>
+</html>

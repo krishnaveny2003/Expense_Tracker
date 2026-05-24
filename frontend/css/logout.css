@@ -1,0 +1,391 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f8fafc;
+}
+
+/* ================= LAYOUT ================= */
+
+.dashboard-container{
+    display:flex;
+    min-height:100vh;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+
+    width:280px;
+
+    background:#033515;
+
+    color:white;
+
+    padding:30px 20px;
+}
+
+.logo-section{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:30px;
+}
+
+.logo-img{
+
+    width:50px;
+    height:50px;
+
+    border-radius:10px;
+
+    object-fit:cover;
+}
+
+.logo-text h2{
+    font-size:20px;
+}
+
+.logo-text p{
+
+    font-size:12px;
+
+    opacity:0.7;
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:16px 18px;
+
+    border-radius:14px;
+
+    margin-bottom:12px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.menu li:hover,
+.menu .active{
+
+    background:linear-gradient(
+        135deg,
+        #0b5d1e,
+        #15803d
+    );
+}
+
+/* ================= MAIN ================= */
+
+.main-content{
+
+    flex:1;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    position:relative;
+}
+
+/* ================= LOGOUT BOX ================= */
+
+.logout-box{
+
+    width:450px;
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:24px;
+
+    text-align:center;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+
+    border:4px solid #065f46;
+}
+
+.logout-icon{
+
+    width:90px;
+    height:90px;
+
+    margin:auto;
+
+    margin-bottom:20px;
+
+    border-radius:50%;
+
+    background:linear-gradient(
+        135deg,
+        #15803d,
+        #22c55e
+    );
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    font-size:36px;
+
+    color:white;
+}
+
+.logout-box h1{
+
+    font-size:38px;
+
+    color:#013514;
+
+    margin-bottom:15px;
+}
+
+.logout-box p{
+
+    color:#64748b;
+
+    margin-bottom:30px;
+
+    line-height:1.6;
+}
+
+/* ================= BUTTONS ================= */
+
+.button-group{
+
+    display:flex;
+
+    gap:15px;
+}
+
+.cancel-btn,
+.logout-btn{
+
+    flex:1;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.cancel-btn{
+
+    background:#e5e7eb;
+
+    color:#111827;
+}
+
+.cancel-btn:hover{
+
+    background:#d1d5db;
+}
+
+.logout-btn{
+
+    background:#16a34a;
+
+    color:white;
+}
+
+.logout-btn:hover{
+
+    background:#15803d;
+}
+
+/* ================= ANIMATION ================= */
+
+.animation-container{
+
+    display:none;
+
+    flex-direction:column;
+
+    align-items:center;
+}
+
+.door-frame{
+
+    width:220px;
+
+    height:320px;
+
+    border:10px solid #065f46;
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:10px;
+
+    margin-bottom:30px;
+}
+
+.door{
+
+    width:100%;
+    height:100%;
+
+    background:linear-gradient(
+        135deg,
+        #15803d,
+        #22c55e
+    );
+
+    transform-origin:left;
+
+    position:absolute;
+}
+
+.door-handle{
+
+    width:18px;
+    height:18px;
+
+    border-radius:50%;
+
+    background:gold;
+
+    position:absolute;
+
+    right:18px;
+
+    top:50%;
+}
+
+.person{
+
+    position:absolute;
+
+    bottom:180px;
+
+    left:38%;
+
+    font-size:52px;
+
+    color:#111827;
+
+    opacity:0;
+}
+
+/* ================= ACTIVE ANIMATION ================= */
+
+.animation-container.active{
+
+    display:flex;
+}
+
+.animation-container.active .door{
+
+    animation:openDoor 2s forwards;
+}
+
+.animation-container.active .person{
+
+    opacity:1;
+
+    animation:walkOut 3s forwards;
+}
+
+.logout-text h1{
+
+    font-size:40px;
+
+    color:#013514;
+
+    margin-bottom:10px;
+}
+
+.logout-text p{
+
+    color:#64748b;
+}
+
+/* ================= KEYFRAMES ================= */
+
+@keyframes openDoor{
+
+    0%{
+        transform:perspective(1000px)
+        rotateY(0deg);
+    }
+
+    100%{
+        transform:perspective(1000px)
+        rotateY(-100deg);
+    }
+}
+
+@keyframes walkOut{
+
+    0%{
+        transform:translateX(0);
+    }
+
+    100%{
+        transform:translateX(320px);
+        opacity:0;
+    }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    .sidebar{
+
+        width:90px;
+
+        padding:20px 10px;
+    }
+
+    .sidebar span,
+    .logo-text{
+
+        display:none;
+    }
+
+    .menu li{
+
+        justify-content:center;
+    }
+
+    .logout-box{
+
+        width:90%;
+    }
+
+}
