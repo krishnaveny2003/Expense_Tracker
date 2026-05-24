@@ -3,164 +3,165 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Expense</title>
-    <link rel="stylesheet" href="../css/dashboard.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>Expense Tracker - Add New Expense</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/add-expenses.css">
 </head>
+
 <body>
 
 <div class="dashboard-container">
 
+    <!-- Sidebar -->
     <aside class="sidebar">
-       <div class="logo-section">
 
-    <img src="../images/logo.jpg" alt="Logo" class="logo-img">
+        <div class="logo-section">
+            <img src="../images/logo.jpg" alt="Logo" class="logo-img">
 
-    <div class="logo-text">
-        <h2>ExpenseTracker</h2>
-        <p>Smart Finance</p>
+            <div class="logo-text">
+                <h2>ExpenseTracker</h2>
+                <p>Smart Finance</p>
+            </div>
         </div>
 
-    </div>
         <ul class="menu">
             <li class="active">
                 <i class="fa-solid fa-house"></i>
                 <span>Dashboard</span>
             </li>
+
             <li class="add-expense-menu">
-        <i class="fa-solid fa-circle-plus"></i>
-        <span>Add Expense</span>
-    </li>
+                <i class="fa-solid fa-circle-plus"></i>
+                <span>Add Expense</span>
+            </li>
+
             <li>
                 <i class="fa-solid fa-money-bill-transfer"></i>
                 <span>Transactions</span>
             </li>
+
             <li>
                 <i class="fa-solid fa-chart-pie"></i>
                 <span>Analytics</span>
             </li>
+
             <li>
                 <i class="fa-solid fa-piggy-bank"></i>
                 <span>Savings</span>
             </li>
+
             <li>
                 <i class="fa-solid fa-credit-card"></i>
                 <span>Payments</span>
             </li>
+
             <li>
-                <i class="fa-solid fa-gear"></i>
-                <span>Settings</span>
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
             </li>
+
             <li>
                 <i class="fa-solid fa-right-from-bracket"></i>
                 <span>Logout</span>
             </li>
         </ul>
 
-
     </aside>
 
-    <!-- MAIN CONTENT -->
+    <!-- Main Content -->
     <main class="main-content">
 
-        <!-- Page Header -->
-        <div class="page-header">
-            <div class="header-text">
-                <h1>Add New Expense</h1>
+        <div class="header-container">
+            <div class="header-title">
+                <h1>Add Expenses</h1>
                 <p>Track and manage your daily expenses easily</p>
             </div>
-            <button class="back-btn">
-                <i class="fa-solid fa-arrow-left"></i>
-                Back
+
+            <button class="btn-back">
+                <i class="fa-solid fa-arrow-left"></i> Back
             </button>
         </div>
 
-        <!-- Expense Form Container -->
-        <div class="expense-container">
+        <!-- Form Card -->
+        <div class="form-card">
 
-            <!-- Expense Header -->
-            <div class="expense-header">
-                <div class="expense-icon">
+            <div class="card-header">
+                <div class="card-icon">
                     <i class="fa-solid fa-wallet"></i>
                 </div>
-                <div>
+
+                <div class="card-header-text">
                     <h2>Expense Details</h2>
                     <p>Fill all required information</p>
                 </div>
             </div>
 
-            <!-- Form -->
-            <form class="expense-form" onsubmit="return false;">
+            <form>
 
-                <!-- Row 1: Title + Amount -->
-                <div class="form-row">
+                <div class="form-grid">
 
                     <div class="form-group">
                         <label>Expense Title</label>
-                        <div class="input-field">
+                        <div class="input-wrapper">
                             <i class="fa-solid fa-pen"></i>
-                            <input type="text" placeholder="Enter expense title">
+                            <input type="text" placeholder="Enter expense title" required>
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label>Amount</label>
-                        <div class="input-field">
+                        <div class="input-wrapper">
                             <i class="fa-solid fa-money-bill-wave"></i>
-                            <input type="number" placeholder="Enter amount">
+                            <input type="number" placeholder="Enter amount" step="0.01" required>
                         </div>
                     </div>
 
-                </div>
-
-                <!-- Row 2: Category + Date -->
-                <div class="form-row">
-
                     <div class="form-group">
                         <label>Category</label>
-                        <div class="input-field select-field">
-                            <i class="fa-solid fa-layer-group"></i>
-                            <select>
-                                <option value="">Select Category</option>
-                                <option>Food</option>
-                                <option>Shopping</option>
-                                <option>Transport</option>
-                                <option>Bills</option>
-                                <option>Health</option>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <select required>
+                                <option value="" disabled selected>Select Category</option>
+                                <option>Education</option>
+                                <option>Food & Dining</option>
+                                <option>Transportation</option>
+                                <option>Bills & Utilities</option>
                                 <option>Entertainment</option>
                             </select>
-                            <i class="fa-solid fa-chevron-down chevron-icon"></i>
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label>Date</label>
-                        <div class="input-field date-field">
-                            <i class="fa-solid fa-calendar"></i>
-                            <input type="date" placeholder="Select date">
-                            <i class="fa-solid fa-calendar-days cal-right"></i>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <input type="date" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Notes</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-file-lines"></i>
+                            <textarea placeholder="Write additional notes.."></textarea>
                         </div>
                     </div>
 
                 </div>
 
-                <!-- Notes -->
-                <div class="form-group notes-group">
-                    <label>Notes</label>
-                    <div class="textarea-wrap">
-                        <i class="fa-solid fa-file-lines notes-icon"></i>
-                        <textarea placeholder="Write additional notes..."></textarea>
-                    </div>
-                </div>
-
-                <!-- Buttons -->
-                <div class="btn-area">
-                    <button type="reset" class="cancel-btn">Cancel</button>
-                    <button type="submit" class="save-btn">
-                        <i class="fa-solid fa-floppy-disk"></i>
-                        Save Expense
+                <div class="form-actions">
+                    <button type="button" class="btn btn-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-submit">
+                        <i class="fa-regular fa-floppy-disk"></i> Save Expense
                     </button>
                 </div>
 
@@ -169,8 +170,8 @@
         </div>
 
     </main>
-</div>
 
+</div>
 
 </body>
 </html>
