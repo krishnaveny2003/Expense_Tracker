@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Reports</title>
+
+    <link rel="stylesheet" href="../css/report.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo-section">
+
+            <img src="../images/logo.jpg" alt="Logo" class="logo-img">
+
+            <div class="logo-text">
+                <h2>ExpenseTracker</h2>
+                <p>Smart Finance</p>
+            </div>
+
+        </div>
+
+        <ul class="menu">
+
+            <li>
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                <span>Transactions</span>
+            </li>
+
+            <li class="active">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Reports</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-piggy-bank"></i>
+                <span>Savings</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-credit-card"></i>
+                <span>Payments</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <div class="report-header">
+
+            <div>
+                <h1>Financial Reports</h1>
+                <p>Analyze your income, expenses and savings performance</p>
+            </div>
+
+            <div class="report-actions">
+
+                <select>
+                    <option>This Month</option>
+                    <option>Last Month</option>
+                    <option>This Year</option>
+                </select>
+
+                <button class="export-btn">
+                    <i class="fa-solid fa-file-export"></i>
+                    Export PDF
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- MAIN CHART -->
+
+        <section class="main-chart-section">
+
+            <div class="section-title">
+                <h2>Income vs Expense Analysis</h2>
+            </div>
+
+            <canvas id="mainReportChart"></canvas>
+
+        </section>
+
+        <!-- ANALYTICS GRID -->
+
+        <section class="analytics-grid">
+
+            <div class="analytics-card">
+
+                <div class="section-title">
+                    <h2>Expense Categories</h2>
+                </div>
+
+                <canvas id="expensePieChart"></canvas>
+
+            </div>
+
+            <div class="analytics-card">
+
+                <div class="section-title">
+                    <h2>Savings Growth</h2>
+                </div>
+
+                <canvas id="savingChart"></canvas>
+
+            </div>
+
+        </section>
+
+        <!-- REPORT TABLE -->
+
+        <section class="report-table-section">
+
+            <div class="section-title">
+                <h2>Monthly Financial Report</h2>
+            </div>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Month</th>
+                        <th>Income</th>
+                        <th>Expense</th>
+                        <th>Savings</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>January</td>
+                        <td>LKR 120,000</td>
+                        <td>LKR 85,000</td>
+                        <td>LKR 35,000</td>
+                        <td><span class="status positive">Good</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>February</td>
+                        <td>LKR 115,000</td>
+                        <td>LKR 88,000</td>
+                        <td>LKR 27,000</td>
+                        <td><span class="status average">Average</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>March</td>
+                        <td>LKR 140,000</td>
+                        <td>LKR 90,000</td>
+                        <td>LKR 50,000</td>
+                        <td><span class="status positive">Excellent</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>April</td>
+                        <td>LKR 110,000</td>
+                        <td>LKR 95,000</td>
+                        <td>LKR 15,000</td>
+                        <td><span class="status warning">Low</span></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- INSIGHTS -->
+
+        <section class="insights-section">
+
+            <div class="section-title">
+                <h2>Financial Insights</h2>
+            </div>
+
+            <div class="insight-box">
+                <i class="fa-solid fa-chart-line"></i>
+                <p>Your savings increased by 18% compared to last month.</p>
+            </div>
+
+            <div class="insight-box">
+                <i class="fa-solid fa-utensils"></i>
+                <p>Food expenses were your highest spending category this month.</p>
+            </div>
+
+            <div class="insight-box">
+                <i class="fa-solid fa-wallet"></i>
+                <p>You maintained a positive financial balance for 4 consecutive months.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../js/report.js"></script>
+
+</body>
+</html>
