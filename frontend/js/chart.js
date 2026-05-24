@@ -48,28 +48,38 @@ new Chart(pieChart, {
     type: 'doughnut',
 
     data: {
-        labels: ['Food', 'Travel', 'Shopping', 'Bills', 'Entertainment'],
+        labels: [
+            'Education',
+            'Food',
+            'Transportation',
+            'Health',
+            'Entertainment'
+        ],
 
         datasets: [{
-            data: [25, 20, 18, 22, 15],
+            data: [20, 25, 18, 22, 15],
+
             backgroundColor: [
-                '#6366f1',
-                '#06b6d4',
-                '#8b5cf6',
-                '#10b981',
-                '#f97316'
+                '#3b82f6', // Education - Blue
+                '#f97316', // Food - Orange
+                '#06b6d4', // Transportation - Cyan
+                '#10b981', // Health - Green
+                '#8b5cf6'  // Entertainment - Purple
             ],
+
             borderWidth: 0
         }]
     },
 
     options: {
         responsive: true,
-        cutout: '70%',
+
         plugins: {
             legend: {
                 position: 'bottom'
             }
-        }
+        },
+
+        cutout: '70%'
     }
 });
