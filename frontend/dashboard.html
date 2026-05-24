@@ -15,17 +15,24 @@
 
     <aside class="sidebar">
        <div class="logo-section">
-    <div>
+
+    <img src="logo.jpg" alt="Logo" class="logo-img">
+
+    <div class="logo-text">
         <h2>ExpenseTracker</h2>
         <p>Smart Finance</p>
-    </div>
-</div>
+        </div>
 
+    </div>
         <ul class="menu">
             <li class="active">
                 <i class="fa-solid fa-house"></i>
                 <span>Dashboard</span>
             </li>
+            <li class="add-expense-menu">
+        <i class="fa-solid fa-circle-plus"></i>
+        <span>Add Expense</span>
+    </li>
             <li>
                 <i class="fa-solid fa-money-bill-transfer"></i>
                 <span>Transactions</span>
@@ -52,37 +59,68 @@
             </li>
         </ul>
 
-        <div class="sidebar-card">
-            <h3>Monthly Saving Goal</h3>
-            <div class="progress-bar">
-                <div class="progress-fill"></div>
-            </div>
-            <p>75% Completed</p>
-        </div>
 
     </aside>
 
     <main class="main-content">
 
         <div class="top-bar">
-            <div>
-                <h1>Financial Dashboard</h1>
-                <p>Track your expenses and savings easily</p>
-            </div>
+           
             <div class="top-actions">
-                <div class="search-box">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" placeholder="Search transactions...">
-                </div>
-                <button class="notification-btn">
-                    <i class="fa-solid fa-bell"></i>
-                </button>
-                <button class="add-btn">
-                    <i class="fa-solid fa-plus"></i>
-                    Add Expense
-                </button>
-            </div>
+                <div class="top-bar">
+
+    <!-- Left Side -->
+    <div class="top-left">
+        <h1>Financial Dashboard</h1>
+    </div>
+
+    <!-- Center -->
+    <div class="top-center">
+
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="text" placeholder="Search transactions...">
         </div>
+
+    </div>
+
+    <!-- Right Side -->
+    <div class="top-right">
+
+        <button class="notification-btn">
+            <i class="fa-solid fa-bell"></i>
+        </button>
+
+        <div class="user-profile">
+
+    <div class="user-icon">
+        <i class="fa-solid fa-user"></i>
+    </div>
+
+    <div class="user-info">
+        <h3 id="username">Krishnaveny</h3>
+        
+    </div>
+
+</div>
+
+    </div>
+
+</div>
+
+<!-- Bottom Line -->
+<div class="top-divider"></div>
+  <div class="sub-header">
+
+    <p>Track your expenses and savings easily</p>
+
+    <button class="add-btn">
+        <i class="fa-solid fa-plus"></i>
+        Add Expense
+    </button>
+
+</div>
 
         <section class="cards-grid">
 
@@ -263,7 +301,7 @@
 
 </div>
 
-<script src="css/js/chart.js"></script>
+<script src="css\js\chart.js"></script>
 
 </body>
 </html>
