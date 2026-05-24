@@ -38,6 +38,6 @@ loginBtn.addEventListener("click", function(event){
 
     // Redirect page
 
-    window.location.href = "../pages/dashboard.html";
+    window.location.href = "dashboard.html";
 
 });
