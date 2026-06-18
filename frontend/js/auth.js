@@ -20,18 +20,27 @@
         // Expose user info globally
         window.currentUser = data.user;
 
-        // If admin, inject Admin menu item
+        // If admin, inject Admin Dashboard and Manage Users menu items
         try {
             if (data.user && data.user.role === 'admin') {
                 const menu = document.querySelector('.menu');
                 if (menu) {
-                    const adminLi = document.createElement('li');
-                    adminLi.innerHTML = '<i class="fa-solid fa-shield-halved"></i><span>Admin</span>';
-                    // insert before Logout if present
                     const items = Array.from(menu.querySelectorAll('li'));
                     const logoutIdx = items.findIndex(li => ((li.textContent||'').toLowerCase().includes('logout')));
-                    if (logoutIdx >= 0) menu.insertBefore(adminLi, items[logoutIdx]);
-                    else menu.appendChild(adminLi);
+
+                    const adminDashLi = document.createElement('li');
+                    adminDashLi.innerHTML = '<i class="fa-solid fa-chart-line"></i><span>Admin Dashboard</span>';
+
+                    const adminUsersLi = document.createElement('li');
+                    adminUsersLi.innerHTML = '<i class="fa-solid fa-users"></i><span>Admin Users</span>';
+
+                    if (logoutIdx >= 0) {
+                        menu.insertBefore(adminUsersLi, items[logoutIdx]);
+                        menu.insertBefore(adminDashLi, adminUsersLi);
+                    } else {
+                        menu.appendChild(adminDashLi);
+                        menu.appendChild(adminUsersLi);
+                    }
                 }
             }
         } catch(e) { /* ignore */ }
@@ -71,7 +80,9 @@
                     };
         // expose admin nav when appropriate
         if (data.user && data.user.role === 'admin') {
-            navMap['admin'] = 'admin-users.html';
+            navMap['admin dashboard'] = 'admin-dashboard.html';
+            navMap['admin users'] = 'admin-users.html';
+            navMap['admin'] = 'admin-dashboard.html'; // legacy single "Admin" label -> dashboard
         }
 
         document.querySelectorAll('.menu li').forEach(li => {
