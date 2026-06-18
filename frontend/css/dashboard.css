@@ -327,17 +327,23 @@ td{
     color:white;
 }
 
-.food{
-    background:linear-gradient(135deg,#f97316,#fb923c);
-}
+.food{ background:linear-gradient(135deg,#f97316,#fb923c); }
 
-.travel{
-    background:linear-gradient(135deg,#3b82f6,#06b6d4);
-}
+.travel{ background:linear-gradient(135deg,#3b82f6,#06b6d4); }
 
-.shopping{
-    background:linear-gradient(135deg,#8b5cf6,#d946ef);
-}
+.shopping{ background:linear-gradient(135deg,#8b5cf6,#d946ef); }
+
+.bills{ background:linear-gradient(135deg,#10b981,#059669); }
+
+.education{ background:linear-gradient(135deg,#3b82f6,#2563eb); }
+
+.health{ background:linear-gradient(135deg,#0ea5a4,#059669); }
+
+.entertainment{ background:linear-gradient(135deg,#ef4444,#f97316); }
+
+.savings{ background:linear-gradient(135deg,#16a34a,#059669); }
+
+.other{ background:linear-gradient(135deg,#64748b,#52525b); }
 
 .status{
     padding:8px 14px;
@@ -391,6 +397,18 @@ td{
 }
 
 /* RESPONSIVE */
+
+#dashboardBudgetAlerts{ display:flex;flex-direction:column;gap:8px;margin-bottom:18px }
+.dashboard-budget-alert{ padding:12px 16px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 6px 18px rgba(2,6,23,0.06); }
+.dashboard-budget-alert .left{ display:flex;gap:12px;align-items:center; }
+.dashboard-budget-alert .dot{ width:12px;height:12px;border-radius:50%; }
+.dashboard-budget-alert.warning{ background:#fff7ed;border:1px solid #f59e0b; }
+.dashboard-budget-alert.warning .dot{ background:#f59e0b; }
+.dashboard-budget-alert.exceeded{ background:#fff1f2;border:1px solid #ef4444; }
+.dashboard-budget-alert.exceeded .dot{ background:#ef4444; }
+.dashboard-budget-alert .text{ color:#0f172a; font-weight:600; }
+.dashboard-budget-alert .meta{ color:#475569; font-weight:500; font-size:13px; }
+.dashboard-budget-alert .dismiss{ background:transparent;border:none;color:#475569;cursor:pointer;padding:6px 8px;border-radius:6px }
 
 @media(max-width:1200px){
 

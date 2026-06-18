@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Income - All Records</title>
+    <link rel="stylesheet" href="../css/transactions.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <div class="logo-section">
+            <img src="../images/logo.jpg" alt="Logo" class="logo-img">
+            <div class="logo-text"><h2>ExpenseTracker</h2><p>Smart Finance</p></div>
+        </div>
+        <ul class="menu">
+            <li><i class="fa-solid fa-house"></i><span>Dashboard</span></li>
+            <li><i class="fa-solid fa-circle-plus"></i><span>Add Expense</span></li>
+            <li><i class="fa-solid fa-money-bill-transfer"></i><span>Transactions</span></li>
+            <li class="active"><i class="fa-solid fa-piggy-bank"></i><span>Income</span></li>
+            <li><i class="fa-solid fa-chart-pie"></i><span>Reports</span></li>
+            <li><i class="fa-solid fa-gear"></i><span>Profile</span></li>
+            <li><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></li>
+        </ul>
+    </aside>
+    <main class="main-content">
+        <div class="top-section">
+            <div>
+                <h1>All Income</h1>
+                <p>View and manage all your income records</p>
+            </div>
+            <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+                <button id="btnAddSaving" class="btn-manage-budgets">Add Income</button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Payment</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="savingsTable"></tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<script src="../js/auth.js"></script>
+<script src="../js/income-list.js"></script>
+</body>
+</html>

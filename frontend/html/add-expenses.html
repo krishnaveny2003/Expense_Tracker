@@ -39,10 +39,7 @@
                 <span>Dashboard</span>
             </li>
 
-            <li class="add-expense-menu">
-                <i class="fa-solid fa-circle-plus"></i>
-                <span>Add Expense</span>
-            </li>
+          
 
             <li>
                 <i class="fa-solid fa-money-bill-transfer"></i>
@@ -54,20 +51,11 @@
                 <span>Reports</span>
             </li>
 
-            <li>
-                <i class="fa-solid fa-piggy-bank"></i>
-                <span>Savings</span>
-            </li>
+            
 
-            <li>
-                <i class="fa-solid fa-credit-card"></i>
-                <span>Payments</span>
-            </li>
+          
 
-            <li>
-                <i class="fa-solid fa-user"></i>
-                <span>Profile</span>
-            </li>
+            
 
             <li>
                 <i class="fa-solid fa-right-from-bracket"></i>
@@ -105,7 +93,7 @@
                 </div>
             </div>
 
-            <form>
+            <form id="expenseForm">
 
                 <div class="form-grid">
 
@@ -113,7 +101,7 @@
                         <label>Expense Title</label>
                         <div class="input-wrapper">
                             <i class="fa-solid fa-pen"></i>
-                            <input type="text" placeholder="Enter expense title" required>
+                                        <input id="title" type="text" placeholder="Enter expense title" required>
                         </div>
                     </div>
 
@@ -121,7 +109,7 @@
                         <label>Amount</label>
                         <div class="input-wrapper">
                             <i class="fa-solid fa-money-bill-wave"></i>
-                            <input type="number" placeholder="Enter amount" step="0.01" required>
+                                        <input id="amount" type="number" placeholder="Enter amount" step="0.01" required>
                         </div>
                     </div>
 
@@ -129,7 +117,7 @@
                         <label>Category</label>
                         <div class="input-wrapper">
                             <i class="fa-solid fa-graduation-cap"></i>
-                            <select required>
+                                        <select id="category" required>
                                 <option value="" disabled selected>Select Category</option>
                                 <option>Education</option>
                                 <option>Food</option>
@@ -145,7 +133,7 @@
                         <label>Date</label>
                         <div class="input-wrapper">
                             <i class="fa-solid fa-calendar-days"></i>
-                            <input type="date" required>
+                                        <input id="date" type="date" required>
                         </div>
                     </div>
 
@@ -153,14 +141,14 @@
                         <label>Notes</label>
                         <div class="input-wrapper">
                             <i class="fa-solid fa-file-lines"></i>
-                            <textarea placeholder="Write additional notes.."></textarea>
+                                        <textarea id="notes" placeholder="Write additional notes.."></textarea>
                         </div>
                     </div>
 
                 </div>
 
                 <div class="form-actions">
-                    <button type="button" class="btn btn-cancel">Cancel</button>
+                                <button type="button" class="btn btn-cancel" id="btnCancel">Cancel</button>
                     <button type="submit" class="btn btn-submit">
                         <i class="fa-regular fa-floppy-disk"></i> Save Expense
                     </button>
@@ -174,5 +162,11 @@
 
 </div>
 
+<script src="../js/auth.js"></script>
+<script src="../js/add-expense.js"></script>
+<script>
+    const btnCancel = document.getElementById('btnCancel');
+    if (btnCancel) btnCancel.addEventListener('click', function(){ window.location.href = 'dashboard.html'; });
+</script>
 </body>
 </html>

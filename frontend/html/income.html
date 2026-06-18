@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Expense Tracker Savings</title>
-    <link rel="stylesheet" href="../css/savings.css">
+    <title>Expense Tracker - Income</title>
+    <link rel="stylesheet" href="../css/income.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -34,10 +34,7 @@
                 <span>Dashboard</span>
             </li>
 
-            <li>
-                <i class="fa-solid fa-circle-plus"></i>
-                <span>Add Expense</span>
-            </li>
+            
 
             <li>
                 <i class="fa-solid fa-money-bill-transfer"></i>
@@ -49,20 +46,10 @@
                 <span>Reports</span>
             </li>
 
-            <li>
-                <i class="fa-solid fa-piggy-bank"></i>
-                <span>Savings</span>
-            </li>
+           
 
-            <li>
-                <i class="fa-solid fa-credit-card"></i>
-                <span>Payments</span>
-            </li>
 
-            <li>
-                <i class="fa-solid fa-gear"></i>
-                <span>Profile</span>
-            </li>
+           
 
             <li>
                 <i class="fa-solid fa-right-from-bracket"></i>
@@ -79,12 +66,12 @@
         <!-- TOP BAR -->
         <div class="top-bar">
 
-            <h1>Savings</h1>
+            <h1>Income</h1>
 
             <div class="search-box">
                 <i class="fa-solid fa-magnifying-glass"></i>
 
-                <input type="text" placeholder="Search savings...">
+                <input type="text" placeholder="Search income...">
             </div>
 
             <div class="top-right">
@@ -99,7 +86,7 @@
                         <i class="fa-solid fa-user"></i>
                     </div>
 
-                    <h4>Krishnaveny</h4>
+                    <h4 id="username">Krishnaveny</h4>
 
                     <i class="fa-solid fa-angle-down"></i>
 
@@ -121,9 +108,9 @@
                 </div>
 
                 <div>
-                    <h4>Total Savings</h4>
-                    <h2>LKR 34,550</h2>
-                    <p>+8% from last month</p>
+                    <h4>Total Income</h4>
+                    <h2 id="totalSavingsAmount">LKR 0</h2>
+                    <p id="totalSavingsChange">—</p>
                 </div>
             </div>
 
@@ -133,23 +120,12 @@
                 </div>
 
                 <div>
-                    <h4>This Month Savings</h4>
-                    <h2>LKR 12,450</h2>
-                    <p>+12% from last month</p>
+                    <h4>This Month Income</h4>
+                    <h2 id="thisMonthSavingsAmount">LKR 0</h2>
+                    <p id="thisMonthSavingsChange">—</p>
                 </div>
             </div>
 
-            <div class="card">
-                <div class="card-icon">
-                    <i class="fa-solid fa-bullseye"></i>
-                </div>
-
-                <div>
-                    <h4>Active Goals</h4>
-                    <h2>2 Goals</h2>
-                    <p>In Progress</p>
-                </div>
-            </div>
 
             <div class="card">
                 <div class="card-icon">
@@ -157,9 +133,9 @@
                 </div>
 
                 <div>
-                    <h4>Savings Rate</h4>
-                    <h2>28%</h2>
-                    <p>Good Performance</p>
+                    <h4>Income Rate</h4>
+                    <h2 id="savingsRatePercent">0%</h2>
+                    <p id="savingsRateSubtitle">—</p>
                 </div>
             </div>
 
@@ -172,7 +148,7 @@
             <div class="chart-card">
 
                 <div class="section-header">
-                    <h3>Savings Trend</h3>
+                    <h3>Income Trend</h3>
 
                     <select>
                         <option>This Year</option>
@@ -183,58 +159,6 @@
 
             </div>
 
-            <!-- GOALS -->
-            <div class="goals-card">
-
-                <div class="section-header">
-                    <h3>Saving Goals</h3>
-
-                    <button>View All</button>
-                </div>
-
-                <div class="goal-item">
-
-                    <div class="goal-circle">75%</div>
-
-                    <div class="goal-content">
-
-                        <div class="goal-top">
-                            <h4>Emergency Fund</h4>
-                            <h4>LKR 12,500</h4>
-                        </div>
-
-                        <p>Target: LKR 50,000</p>
-
-                        <div class="progress-bar">
-                            <div class="progress-fill w75"></div>
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="goal-item">
-
-                    <div class="goal-circle green">40%</div>
-
-                    <div class="goal-content">
-
-                        <div class="goal-top">
-                            <h4>Vacation Fund</h4>
-                            <h4>LKR 18,000</h4>
-                        </div>
-
-                        <p>Target: LKR 30,000</p>
-
-                        <div class="progress-bar">
-                            <div class="progress-fill w40"></div>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
 
         </section>
 
@@ -246,9 +170,9 @@
 
                 <div class="section-header">
 
-                    <h3>Recent Savings Transactions</h3>
+                    <h3>Recent Income Transactions</h3>
 
-                    <button>See All</button>
+                    <button onclick="window.location.href='income-list.html'">See All</button>
 
                 </div>
 
@@ -266,32 +190,8 @@
 
                     </thead>
 
-                    <tbody>
-
-                        <tr>
-                            <td>15 May 2026</td>
-                            <td>Monthly Savings</td>
-                            <td>LKR 5,000</td>
-                            <td>Deposit</td>
-                            <td><span class="status">Completed</span></td>
-                        </tr>
-
-                        <tr>
-                            <td>12 May 2026</td>
-                            <td>Emergency Fund</td>
-                            <td>LKR 3,000</td>
-                            <td>Deposit</td>
-                            <td><span class="status">Completed</span></td>
-                        </tr>
-
-                        <tr>
-                            <td>10 May 2026</td>
-                            <td>Interest Earned</td>
-                            <td>LKR 450</td>
-                            <td>Interest</td>
-                            <td><span class="status">Completed</span></td>
-                        </tr>
-
+                    <tbody id="savingsRecentTbody">
+                    <!-- Filled dynamically -->
                     </tbody>
 
                 </table>
@@ -302,7 +202,7 @@
             <div class="donut-card">
 
                 <div class="section-header">
-                    <h3>Savings by Category</h3>
+                    <h3>Income by Category</h3>
                 </div>
 
                 <canvas id="donutChart"></canvas>
@@ -315,7 +215,8 @@
 
 </div>
 
-<script src="../js/savings.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/income.js"></script>
 
 </body>
 </html>

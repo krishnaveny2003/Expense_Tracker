@@ -1,37 +1,31 @@
 // ================= START LOGOUT =================
 
-function startLogout(){
+async function startLogout(){
+    // Call backend logout to destroy session
+    try {
+        await fetch('/Expense_Tracker/backend/logout.php', { method: 'POST', credentials: 'same-origin' });
+    } catch (e) {
+        // ignore network errors
+    }
 
-    // Hide box
-
-    document.getElementById("logoutBox")
-    .style.display = "none";
+    // Hide box if present
+    const box = document.getElementById("logoutBox");
+    if (box) box.style.display = "none";
 
     // Show animation
-
-    const animation =
-    document.getElementById(
-        "animationContainer"
-    );
-
-    animation.classList.add("active");
+    const animation = document.getElementById("animationContainer");
+    if (animation) animation.classList.add("active");
 
     // Redirect
-
-    setTimeout(()=>{
-
-        window.location.href =
-        "login.html";
-
-    },3500);
-
+    setTimeout(()=>{ window.location.href = "login.html"; },3500);
 }
 
 // ================= CANCEL =================
 
 function goBack(){
-
-    window.location.href =
-    "dashboard.html";
-
+    window.location.href = "dashboard.html";
 }
+
+// expose for inline handlers
+window.startLogout = startLogout;
+window.goBack = goBack;

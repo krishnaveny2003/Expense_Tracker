@@ -2,42 +2,38 @@
 
 const loginBtn = document.querySelector(".login-btn");
 
-loginBtn.addEventListener("click", function(event){
-
+loginBtn.addEventListener("click", async function(event){
     event.preventDefault();
 
-    const email =
-    document.querySelector('input[type="email"]').value;
-
-    const password =
-    document.querySelector('input[type="password"]').value;
-
-    // ================= VALIDATION =================
+    const email = document.querySelector('input[type="email"]').value.trim();
+    const password = document.querySelector('input[type="password"]').value.trim();
 
     if(email === "" || password === ""){
-
         alert("Please fill all fields!");
-
         return;
-
     }
-
-    // ================= EMAIL CHECK =================
 
     if(!email.includes("@") || !email.includes(".")){
-
         alert("Enter a valid email address!");
-
         return;
-
     }
 
-    // ================= SUCCESS =================
-
-    alert("Login Successful!");
-
-    // Redirect page
-
-    window.location.href = "dashboard.html";
-
+    try {
+        const res = await fetch('/Expense_Tracker/backend/login.php', {
+            method: 'POST',
+                    credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+        const data = await res.json();
+        if(data.success){
+            // Redirect page
+            window.location.href = "dashboard.html";
+        } else {
+            alert(data.error || 'Login failed');
+        }
+    } catch (err) {
+        console.error(err);
+        alert('Network error');
+    }
 });

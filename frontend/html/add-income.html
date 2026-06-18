@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker - Add Income</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/add-expenses.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo-section">
+            <img src="../images/logo.jpg" alt="Logo" class="logo-img">
+
+            <div class="logo-text">
+                <h2>ExpenseTracker</h2>
+                <p>Smart Finance</p>
+            </div>
+        </div>
+
+        <ul class="menu">
+            <li>
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </li>
+
+
+            <li>
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                <span>Transactions</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Reports</span>
+            </li>
+
+
+           
+
+            <li>
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </li>
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <div class="header-container">
+            <div class="header-title">
+                <h1>Add Income</h1>
+                <p>Track and manage your income easily</p>
+            </div>
+
+            <button class="btn-back">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </button>
+        </div>
+
+        <!-- Form Card -->
+        <div class="form-card">
+
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fa-solid fa-piggy-bank"></i>
+                </div>
+
+                <div class="card-header-text">
+                    <h2>Income Details</h2>
+                    <p>Fill all required information</p>
+                </div>
+            </div>
+
+            <form id="savingForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Title</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-pen"></i>
+                            <input id="title" type="text" placeholder="Enter title" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Amount</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-money-bill-wave"></i>
+                            <input id="amount" type="number" placeholder="Enter amount" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Category</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <select id="category" required>
+                                <option value="" disabled selected>Select Category</option>
+                                <option>Emergency</option>
+                                <option>Retirement</option>
+                                <option>Vacation</option>
+                                <option>Investment</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <input id="date" type="date" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Notes</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-file-lines"></i>
+                            <textarea id="notes" placeholder="Write additional notes.."></textarea>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-cancel" id="btnCancel">Cancel</button>
+                    <button type="submit" class="btn btn-submit">
+                        <i class="fa-regular fa-floppy-disk"></i> Save Income
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../js/auth.js"></script>
+<script src="../js/add-income.js"></script>
+<script>
+    const btnCancel = document.getElementById('btnCancel');
+    if (btnCancel) btnCancel.addEventListener('click', function(){ window.location.href = 'income.html'; });
+</script>
+</body>
+</html>
