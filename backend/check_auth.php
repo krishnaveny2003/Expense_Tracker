@@ -3,7 +3,7 @@ require_once __DIR__ . '/db.php';
 
 if (!empty($_SESSION['user_id'])) {
     try {
-        $stmt = $pdo->prepare('SELECT id, username, email, created_at FROM users WHERE id = ?');
+        $stmt = $pdo->prepare('SELECT id, username, email, role, created_at FROM users WHERE id = ?');
         $stmt->execute([$_SESSION['user_id']]);
         $user = $stmt->fetch();
         if ($user) {

@@ -20,6 +20,22 @@
         // Expose user info globally
         window.currentUser = data.user;
 
+        // If admin, inject Admin menu item
+        try {
+            if (data.user && data.user.role === 'admin') {
+                const menu = document.querySelector('.menu');
+                if (menu) {
+                    const adminLi = document.createElement('li');
+                    adminLi.innerHTML = '<i class="fa-solid fa-shield-halved"></i><span>Admin</span>';
+                    // insert before Logout if present
+                    const items = Array.from(menu.querySelectorAll('li'));
+                    const logoutIdx = items.findIndex(li => ((li.textContent||'').toLowerCase().includes('logout')));
+                    if (logoutIdx >= 0) menu.insertBefore(adminLi, items[logoutIdx]);
+                    else menu.appendChild(adminLi);
+                }
+            }
+        } catch(e) { /* ignore */ }
+
         // Populate username in UI if element exists
         try {
             const nameEls = document.querySelectorAll('#username');
@@ -43,7 +59,7 @@
         });
 
         // Navigation mapping for menu items
-        const navMap = {
+        let navMap = {
             'dashboard': 'dashboard.html',
             'add expense': 'add-expenses.html',
             'add-expense': 'add-expenses.html',
@@ -53,6 +69,10 @@
             'income': 'income.html',
             'profile': 'profile.html'
                     };
+        // expose admin nav when appropriate
+        if (data.user && data.user.role === 'admin') {
+            navMap['admin'] = 'admin-users.html';
+        }
 
         document.querySelectorAll('.menu li').forEach(li => {
             const span = li.querySelector('span');
