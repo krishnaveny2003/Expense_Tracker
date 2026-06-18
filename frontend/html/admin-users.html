@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin - Users</title>
+    <link rel="stylesheet" href="../css/report.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <aside class="sidebar">
+        <div class="logo-section">
+          <img src="../images/logo.jpg" alt="Logo" class="logo-img" />
+          <div class="logo-text"><h2>ExpenseTracker</h2><p>Smart Finance</p></div>
+        </div>
+        <ul class="menu">
+          <li><i class="fa-solid fa-house"></i><span>Dashboard</span></li>
+          <li><i class="fa-solid fa-money-bill-transfer"></i><span>Transactions</span></li>
+          <li><i class="fa-solid fa-chart-pie"></i><span>Reports</span></li>
+          <li><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></li>
+        </ul>
+      </aside>
+
+      <main class="main-content">
+        <div class="report-header">
+          <div><h1>Admin — Users</h1><p>Manage user roles</p></div>
+        </div>
+
+        <section class="report-table-section">
+          <div class="section-title"><h2>All Users</h2></div>
+          <table class="admin-users-table">
+            <thead>
+              <tr><th>ID</th><th>Username</th><th>Email</th><th>Role</th><th>Created</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="adminUsersTbody">
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin-users.js?t=" + Date.now()></script>
+  </body>
+</html>
