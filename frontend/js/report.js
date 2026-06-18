@@ -164,8 +164,16 @@ function canonicalCategory(raw){
         console.error('Failed to build report', err);
     }
 
-    // export button behavior
-    const exportBtn = document.querySelector('.export-btn');
-    exportBtn?.addEventListener('click', ()=>{ alert('Financial Report Exported Successfully!'); });
+    // export button behavior: delegated click handler to ensure it works even if button is added/changed
+    document.addEventListener('click', (ev) => {
+        const btn = ev.target.closest && ev.target.closest('.export-btn');
+        if (!btn) return;
+        // Use print dialog to allow users to save as PDF
+        try {
+            window.print();
+        } catch (err) {
+            alert('Export failed: ' + (err && err.message ? err.message : 'Unknown error'));
+        }
+    });
 
 })();
