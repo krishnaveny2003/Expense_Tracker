@@ -27,7 +27,7 @@ if (savingForm) {
             const data = await res.json();
             if(data && data.success){
                 // redirect to income page so recent list shows the new entry
-                window.location.href = 'income.html';
+                window.location.href = '/Expense_Tracker/frontend/html/income.html';
             } else {
                 alert((data && data.error) || 'Failed to add income');
             }

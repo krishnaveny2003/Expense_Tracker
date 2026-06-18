@@ -187,7 +187,7 @@ try {
   if (btn)
     btn.addEventListener(
       "click",
-      () => (window.location.href = "add-income.html"),
+      () => (window.location.href = "/Expense_Tracker/frontend/html/add-income.html"),
     );
 } catch (e) {}
 
