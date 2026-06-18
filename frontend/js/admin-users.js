@@ -31,24 +31,25 @@
                 <td></td>
             `;
             const actionsTd = tr.querySelector('td:last-child');
-            // Promote / Demote button
+            // Delete button
             const btn = document.createElement('button');
-            btn.className = 'btn';
-            btn.textContent = (u.role === 'admin') ? 'Demote' : 'Promote';
-            btn.disabled = isSelf; // avoid changing own role
+            btn.className = 'btn btn-danger';
+            btn.textContent = 'Delete';
+            btn.disabled = isSelf; // avoid deleting self
             btn.addEventListener('click', async ()=>{
-                if (!confirm((u.role === 'admin' ? 'Demote' : 'Promote') + ' user ' + u.email + '?')) return;
+                if (!confirm('Delete user ' + u.email + '? This will permanently remove the account and associated data.')) return;
                 try{
-                    const payload = { user_id: u.id, make_admin: (u.role === 'admin' ? false : true) };
-                    const r = await fetch('/Expense_Tracker/backend/promote_user.php', { method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+                    const payload = { user_id: u.id };
+                    const r = await fetch('/Expense_Tracker/backend/delete_user.php', { method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
                     const jr = await r.json();
                     if (jr && jr.success){
-                        // update UI
-                        u.role = jr.role;
+                        // remove from local array and re-render
+                        const idx = users.findIndex(x=>x.id===u.id);
+                        if (idx >= 0) users.splice(idx,1);
                         render(users);
-                        alert('User role updated');
+                        alert('User deleted');
                     } else {
-                        alert('Failed to update role: ' + (jr && jr.error ? jr.error : 'unknown'));
+                        alert('Failed to delete user: ' + (jr && jr.error ? jr.error : 'unknown'));
                     }
                 } catch(err){ console.error(err); alert('Network error'); }
             });
