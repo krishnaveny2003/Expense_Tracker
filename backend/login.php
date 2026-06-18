@@ -15,18 +15,17 @@ if (!$email || !$password) {
 }
 
 try {
-    $stmt = $pdo->prepare('SELECT id, password FROM users WHERE email = ?');
+    $stmt = $pdo->prepare('SELECT id, username, password, role FROM users WHERE email = ?');
     $stmt->execute([$email]);
     $user = $stmt->fetch();
-
-    if (!$user || !password_verify($password, $user['password'])) {
+n    if (!$user || !password_verify($password, $user['password'])) {
         json_response(['success' => false, 'error' => 'Invalid credentials']);
     }
-
-    // Set session
+n    // Set session
     $_SESSION['user_id'] = (int)$user['id'];
-
-    json_response(['success' => true, 'message' => 'Login successful']);
+    // store role in session for convenience
+    $_SESSION['role'] = $user['role'] ?? 'user';
+n    json_response(['success' => true, 'message' => 'Login successful', 'user' => ['id' => (int)$user['id'], 'username' => $user['username'], 'role' => $user['role'] ?? 'user']]);
 } catch (PDOException $e) {
     http_response_code(500);
     json_response(['success' => false, 'error' => $e->getMessage()]);

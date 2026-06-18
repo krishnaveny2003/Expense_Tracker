@@ -27,8 +27,13 @@ loginBtn.addEventListener("click", async function(event){
                 });
         const data = await res.json();
         if(data.success){
-            // Redirect page
-            window.location.href = "dashboard.html";
+            // Redirect based on role
+            const role = data.user && data.user.role ? data.user.role : 'user';
+            if (role === 'admin') {
+                window.location.href = '/Expense_Tracker/frontend/html/admin-users.html';
+            } else {
+                window.location.href = '/Expense_Tracker/frontend/html/dashboard.html';
+            }
         } else {
             alert(data.error || 'Login failed');
         }
