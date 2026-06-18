@@ -27,6 +27,23 @@ try {
     }
 
     $user_id = (int)$row['user_id'];
+    // server-side password strength validation
+    function pw_checks($p){
+        $checks = [];
+        $checks['length'] = (mb_strlen($p) >= 8);
+        $checks['upper'] = preg_match('/[A-Z]/', $p);
+        $checks['lower'] = preg_match('/[a-z]/', $p);
+        $checks['digit'] = preg_match('/[0-9]/', $p);
+        $checks['special'] = preg_match('/[!@#\\$%\\^&\\*()_+\-=\[\]{};:\\"\\'\\\\|,.<>\/?`~]/', $p);
+        $checks['nospace'] = !preg_match('/\s/', $p);
+        return $checks;
+    }
+    $checks = pw_checks($new_password);
+    if (!($checks['length'] && $checks['upper'] && $checks['lower'] && $checks['digit'] && $checks['special'] && $checks['nospace'])) {
+        http_response_code(400);
+        json_response(['success'=>false,'error'=>'Password does not meet complexity requirements']);
+    }
+
     $hash = password_hash($new_password, PASSWORD_DEFAULT);
 
     $stmt = $pdo->prepare('UPDATE users SET password = ? WHERE id = ?');
