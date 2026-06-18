@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Dashboard — System Statistics</title>
+    <link rel="stylesheet" href="../css/report.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+      .stats-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:16px; }
+      .stat-card{ background:#fff;padding:16px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,0.06); }
+      .stat-card h3{ margin:0;font-size:1rem;color:#475569 }
+      .stat-card p{ margin-top:8px;font-size:1.6rem;font-weight:600 }
+      .admin-actions{ margin-bottom:12px }
+      @media(max-width:800px){ .stats-grid{ grid-template-columns: repeat(1,1fr); } }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <aside class="sidebar">
+        <div class="logo-section">
+          <img src="../images/logo.jpg" alt="Logo" class="logo-img" />
+          <div class="logo-text"><h2>ExpenseTracker</h2><p>Smart Finance</p></div>
+        </div>
+        <ul class="menu">
+          <li><i class="fa-solid fa-house"></i><span>Dashboard</span></li>
+          <li><i class="fa-solid fa-money-bill-transfer"></i><span>Transactions</span></li>
+          <li><i class="fa-solid fa-chart-pie"></i><span>Reports</span></li>
+          <li><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></li>
+        </ul>
+      </aside>
+
+      <main class="main-content">
+        <div class="report-header">
+          <div>
+            <h1>Admin Dashboard</h1>
+            <p>System-wide statistics and quick insights</p>
+          </div>
+          <div class="admin-actions">
+            <button id="refreshStats" class="export-btn"><i class="fa-solid fa-arrows-rotate"></i> Refresh</button>
+            <a href="admin-users.html" class="export-btn" style="margin-left:8px"><i class="fa-solid fa-user"></i> Manage Users</a>
+          </div>
+        </div>
+
+        <section>
+          <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+              <h3>Total Users</h3>
+              <p id="statTotalUsers">—</p>
+            </div>
+            <div class="stat-card">
+              <h3>Total Transactions</h3>
+              <p id="statTotalTransactions">—</p>
+            </div>
+            <div class="stat-card">
+              <h3>Total Budgets</h3>
+              <p id="statTotalBudgets">—</p>
+            </div>
+            <div class="stat-card">
+              <h3>Total Income Recorded</h3>
+              <p id="statTotalIncome">—</p>
+            </div>
+            <div class="stat-card">
+              <h3>Total Expenses Recorded</h3>
+              <p id="statTotalExpenses">—</p>
+            </div>
+            <div class="stat-card">
+              <h3>Breakdown (rows)</h3>
+              <p id="statRowsBreakdown">Income: — | Expenses: —</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin-dashboard.js?t=" + Date.now()></script>
+  </body>
+</html>
