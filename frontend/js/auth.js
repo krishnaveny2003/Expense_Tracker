@@ -61,30 +61,16 @@
             alt.forEach(el => { el.textContent = data.user.username; });
         } catch (e) { /* ignore DOM issues */ }
 
-        // Attach logout handlers: navigate to logout confirmation page first
-        document.querySelectorAll('.logout-btn').forEach(btn => {
-            btn.addEventListener('click', (ev) => { ev.preventDefault(); window.location.href = '/Expense_Tracker/frontend/html/logout.html'; });
-        });
-
-        document.querySelectorAll('.menu li').forEach(li => {
-            const text = (li.textContent || '').trim().toLowerCase();
-            if (text.includes('logout')) {
-                li.style.cursor = 'pointer';
-                li.addEventListener('click', (ev) => { ev.preventDefault(); window.location.href = '/Expense_Tracker/frontend/html/logout.html'; });
-            }
-        });
-
-        // Navigation mapping for menu items
+        // Navigation mapping for menu items (used by delegated menu click handler)
         let navMap = {
             'dashboard': 'dashboard.html',
             'add expense': 'add-expenses.html',
             'add-expense': 'add-expenses.html',
             'transactions': 'transactions.html',
             'reports': 'report.html',
-            'reports': 'report.html',
             'income': 'income.html',
             'profile': 'profile.html'
-                    };
+        };
         // expose admin nav when appropriate
         if (data.user && data.user.role === 'admin') {
             navMap['admin dashboard'] = 'admin-dashboard.html';
@@ -92,16 +78,32 @@
             navMap['admin'] = 'admin-dashboard.html'; // legacy single "Admin" label -> dashboard
         }
 
-        document.querySelectorAll('.menu li').forEach(li => {
-            const span = li.querySelector('span');
-            const label = (span ? span.textContent : li.textContent || '').trim().toLowerCase();
-            if (navMap[label]) {
-                li.style.cursor = 'pointer';
-                li.addEventListener('click', (ev) => {
+        // Attach logout handlers and navigation via event delegation on the menu
+        const menu = document.querySelector('.menu');
+        if (menu) {
+            menu.addEventListener('click', (ev) => {
+                const li = ev.target.closest('li');
+                if (!li) return;
+                const span = li.querySelector('span');
+                const label = (span ? span.textContent : li.textContent || '').trim().toLowerCase();
+                if (!label) return;
+                // If logout label clicked, go to confirmation page
+                if (label.includes('logout')) {
+                    ev.preventDefault();
+                    window.location.href = '/Expense_Tracker/frontend/html/logout.html';
+                    return;
+                }
+                // If a mapped nav item, navigate
+                if (navMap[label]) {
                     ev.preventDefault();
                     window.location.href = '/Expense_Tracker/frontend/html/' + navMap[label];
-                });
-            }
+                }
+            });
+        }
+
+        // Also ensure any explicit logout buttons (e.g., on other pages) link to the confirmation page
+        document.querySelectorAll('.logout-btn').forEach(btn => {
+            btn.addEventListener('click', (ev) => { ev.preventDefault(); window.location.href = '/Expense_Tracker/frontend/html/logout.html'; });
         });
 
         // Set active menu item based on current page (make Add Expense/Add Income highlight Transactions)
