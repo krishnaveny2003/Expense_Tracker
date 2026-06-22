@@ -1,12 +1,23 @@
 // ================= LOGIN BUTTON =================
 
 const loginBtn = document.querySelector(".login-btn");
+const emailInput = document.querySelector('input[type="email"]');
+const passwordInput = document.getElementById('password');
+const showPasswordCheckbox = document.getElementById('showPassword');
+const rememberCheckbox = document.getElementById('rememberMe');
+
+if (showPasswordCheckbox) {
+    showPasswordCheckbox.addEventListener('change', () => {
+        passwordInput.type = showPasswordCheckbox.checked ? 'text' : 'password';
+    });
+}
 
 loginBtn.addEventListener("click", async function(event){
     event.preventDefault();
 
-    const email = document.querySelector('input[type="email"]').value.trim();
-    const password = document.querySelector('input[type="password"]').value.trim();
+    const email = emailInput.value.trim();
+    const password = passwordInput.value.trim();
+    const remember = rememberCheckbox ? rememberCheckbox.checked : false;
 
     if(email === "" || password === ""){
         alert("Please fill all fields!");
@@ -21,13 +32,12 @@ loginBtn.addEventListener("click", async function(event){
     try {
         const res = await fetch('/Expense_Tracker/backend/login.php', {
             method: 'POST',
-                    credentials: 'same-origin',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email, password })
-                });
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password, remember })
+        });
         const data = await res.json();
         if(data.success){
-            // Redirect based on role
             const role = data.user && data.user.role ? data.user.role : 'user';
             if (role === 'admin') {
                 window.location.href = '/Expense_Tracker/frontend/html/admin-users.html';

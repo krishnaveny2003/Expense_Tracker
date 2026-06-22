@@ -18,14 +18,24 @@ try {
     $stmt = $pdo->prepare('SELECT id, username, password, role FROM users WHERE email = ?');
     $stmt->execute([$email]);
     $user = $stmt->fetch();
-n    if (!$user || !password_verify($password, $user['password'])) {
+
+    if (!$user || !password_verify($password, $user['password'])) {
         json_response(['success' => false, 'error' => 'Invalid credentials']);
     }
-n    // Set session
+
+    // Set session
     $_SESSION['user_id'] = (int)$user['id'];
-    // store role in session for convenience
     $_SESSION['role'] = $user['role'] ?? 'user';
-n    json_response(['success' => true, 'message' => 'Login successful', 'user' => ['id' => (int)$user['id'], 'username' => $user['username'], 'role' => $user['role'] ?? 'user']]);
+
+    // Remember me: extend session cookie lifetime if requested (30 days)
+    $remember = isset($input['remember']) ? (bool)$input['remember'] : false;
+    if ($remember) {
+        $lifetime = 30 * 24 * 60 * 60; // 30 days
+        // set secure and httponly flags where possible
+        setcookie(session_name(), session_id(), time() + $lifetime, '/', '', isset($_SERVER['HTTPS']), true);
+    }
+
+    json_response(['success' => true, 'message' => 'Login successful', 'user' => ['id' => (int)$user['id'], 'username' => $user['username'], 'role' => $user['role'] ?? 'user']]);
 } catch (PDOException $e) {
     http_response_code(500);
     json_response(['success' => false, 'error' => $e->getMessage()]);
