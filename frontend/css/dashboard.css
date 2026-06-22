@@ -185,10 +185,10 @@ body{
 /* image inside card icons (used for net balance logo) */
 .card-icon img,
 .card-icon .card-icon-img{
-    width:36px;
-    height:36px;
-    border-radius:8px;
-    object-fit:cover;
+    width:22px;
+    height:22px;
+    border-radius:0;
+    object-fit:contain;
 }
 
 .expense{
