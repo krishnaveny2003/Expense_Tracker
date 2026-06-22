@@ -27,14 +27,6 @@ try {
     $_SESSION['user_id'] = (int)$user['id'];
     $_SESSION['role'] = $user['role'] ?? 'user';
 
-    // Remember me: extend session cookie lifetime if requested (30 days)
-    $remember = isset($input['remember']) ? (bool)$input['remember'] : false;
-    if ($remember) {
-        $lifetime = 30 * 24 * 60 * 60; // 30 days
-        // set secure and httponly flags where possible
-        setcookie(session_name(), session_id(), time() + $lifetime, '/', '', isset($_SERVER['HTTPS']), true);
-    }
-
     json_response(['success' => true, 'message' => 'Login successful', 'user' => ['id' => (int)$user['id'], 'username' => $user['username'], 'role' => $user['role'] ?? 'user']]);
 } catch (PDOException $e) {
     http_response_code(500);

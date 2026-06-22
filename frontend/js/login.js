@@ -3,21 +3,12 @@
 const loginBtn = document.querySelector(".login-btn");
 const emailInput = document.querySelector('input[type="email"]');
 const passwordInput = document.getElementById('password');
-const showPasswordCheckbox = document.getElementById('showPassword');
-const rememberCheckbox = document.getElementById('rememberMe');
-
-if (showPasswordCheckbox) {
-    showPasswordCheckbox.addEventListener('change', () => {
-        passwordInput.type = showPasswordCheckbox.checked ? 'text' : 'password';
-    });
-}
 
 loginBtn.addEventListener("click", async function(event){
     event.preventDefault();
 
     const email = emailInput.value.trim();
     const password = passwordInput.value.trim();
-    const remember = rememberCheckbox ? rememberCheckbox.checked : false;
 
     if(email === "" || password === ""){
         alert("Please fill all fields!");
@@ -34,7 +25,7 @@ loginBtn.addEventListener("click", async function(event){
             method: 'POST',
             credentials: 'same-origin',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, password, remember })
+            body: JSON.stringify({ email, password })
         });
         const data = await res.json();
         if(data.success){

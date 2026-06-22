@@ -167,27 +167,6 @@ body{
 
 /* ================= FORGOT PASSWORD ================= */
 
-/* Row to hold small checkbox controls side-by-side */
-.checkbox-row{
-    display:flex;
-    gap:18px;
-    align-items:center;
-    margin-top:10px;
-}
-
-.checkbox-row .show-password,
-.checkbox-row .remember-me{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    font-size:14px;
-    color:#374151;
-}
-
-.checkbox-row input[type="checkbox"]{
-    width:16px;
-    height:16px;
-}
 
 .forgot-password{
 
