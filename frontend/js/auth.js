@@ -1,4 +1,11 @@
 (async function(){
+    // authFetch: use session cookies (credentials: 'same-origin') consistently
+    async function authFetch(url, opts){
+        opts = opts || {};
+        if (!opts.credentials) opts.credentials = 'same-origin';
+        return fetch(url, opts);
+    }
+
     // Checks session via backend; redirects to login if not authenticated
     async function doLogout(){
         try {
@@ -10,7 +17,7 @@
     }
 
     try {
-        const res = await fetch('/Expense_Tracker/backend/check_auth.php', { credentials: 'same-origin' });
+        const res = await authFetch('/Expense_Tracker/backend/check_auth.php');
         const data = await res.json();
         if(!data.success){
             // Not authenticated — redirect to login
@@ -54,16 +61,16 @@
             alt.forEach(el => { el.textContent = data.user.username; });
         } catch (e) { /* ignore DOM issues */ }
 
-        // Attach logout handlers
+        // Attach logout handlers: navigate to logout confirmation page first
         document.querySelectorAll('.logout-btn').forEach(btn => {
-            btn.addEventListener('click', (ev) => { ev.preventDefault(); doLogout(); });
+            btn.addEventListener('click', (ev) => { ev.preventDefault(); window.location.href = '/Expense_Tracker/frontend/html/logout.html'; });
         });
 
         document.querySelectorAll('.menu li').forEach(li => {
             const text = (li.textContent || '').trim().toLowerCase();
             if (text.includes('logout')) {
                 li.style.cursor = 'pointer';
-                li.addEventListener('click', (ev) => { ev.preventDefault(); doLogout(); });
+                li.addEventListener('click', (ev) => { ev.preventDefault(); window.location.href = '/Expense_Tracker/frontend/html/logout.html'; });
             }
         });
 
@@ -97,6 +104,61 @@
             }
         });
 
+        // Set active menu item based on current page (make Add Expense/Add Income highlight Transactions)
+        function setActiveMenuByLabel(label){
+            try{
+                const items = Array.from(document.querySelectorAll('.menu li'));
+                items.forEach(li => {
+                    const span = li.querySelector('span');
+                    const text = (span ? span.textContent : li.textContent || '').trim().toLowerCase();
+                    // fuzzy match: match if menu label contains the target or is contained by it
+                    if ((text && label && (text.includes(label) || label.includes(text)))) li.classList.add('active'); else li.classList.remove('active');
+                });
+            }catch(e){/* ignore */}
+        }
+        try{
+            const path = window.location.pathname.toLowerCase();
+            const search = window.location.search.toLowerCase();
+            const hash = window.location.hash.toLowerCase();
+            // Consider expense/income pages as part of Transactions
+            if (path.includes('transactions') || path.includes('add-expense') || path.includes('add-expenses') || path.includes('/income') || path.includes('income.html') || search.includes('tab=income') || hash.includes('income')){
+                setActiveMenuByLabel('transactions');
+            } else if (path.includes('dashboard') || path.endsWith('/expense_tracker/') || path.endsWith('/expense_tracker')){
+                setActiveMenuByLabel('dashboard');
+            } else if (path.includes('report')){
+                setActiveMenuByLabel('reports');
+            } else if (path.includes('admin-dashboard') || path.includes('admin-users')){
+                // admin menu labels are 'admin dashboard' and 'admin users'
+                if (path.includes('admin-users')) setActiveMenuByLabel('admin users'); else setActiveMenuByLabel('admin dashboard');
+            }
+        }catch(e){/* ignore */}
+
+        // Immediate highlight when interacting with expense/income buttons (before navigation)
+        try{
+            const ensureTransactionsActive = () => setActiveMenuByLabel('transactions');
+            // use event delegation for pointerdown/touchstart to ensure visual feedback immediately
+            document.addEventListener('pointerdown', function(e){
+                try{
+                    const btn = e.target.closest && e.target.closest('#btnAddExpense, #btnIncome');
+                    if (btn) ensureTransactionsActive();
+                }catch(err){}
+            }, { passive: true });
+            // fallback for older touch events
+            document.addEventListener('touchstart', function(e){
+                try{
+                    const btn = e.target.closest && e.target.closest('#btnAddExpense, #btnIncome');
+                    if (btn) ensureTransactionsActive();
+                }catch(err){}
+            }, { passive: true });
+            // also handle click as a last resort
+            document.addEventListener('click', function(e){
+                try{
+                    const btn = e.target.closest && e.target.closest('#btnAddExpense, #btnIncome');
+                    if (btn) ensureTransactionsActive();
+                }catch(err){}
+            });
+        }catch(e){/* ignore */}
+
         // Dashboard top search -> redirect to transactions with query
         try {
             const path = window.location.pathname.toLowerCase();
@@ -125,4 +187,7 @@
         // On network failure, redirect to login to be safe
         window.location.href = 'login.html';
     }
+
+    // expose helpers globally for other scripts
+    try { window.authFetch = authFetch; window.doLogout = doLogout; } catch(e) {}
 })();
