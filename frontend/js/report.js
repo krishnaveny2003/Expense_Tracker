@@ -36,8 +36,8 @@ function canonicalCategory(raw){
     try{
         const t = Date.now();
         const [resExp, resSav] = await Promise.all([
-            fetch('/Expense_Tracker/backend/get_expenses.php?t='+t, { credentials: 'same-origin', cache: 'no-store' }),
-            fetch('/Expense_Tracker/backend/get_income.php?t='+t, { credentials: 'same-origin', cache: 'no-store' })
+            (window.authFetch || fetch)('/Expense_Tracker/backend/get_expenses.php?t='+t, { cache: 'no-store' }),
+            (window.authFetch || fetch)('/Expense_Tracker/backend/get_income.php?t='+t, { cache: 'no-store' })
         ]);
         const [dataExp, dataSav] = await Promise.all([resExp.json().catch(()=>({success:false})), resSav.json().catch(()=>({success:false}))]);
         const expenses = (dataExp && dataExp.success) ? dataExp.expenses || [] : [];

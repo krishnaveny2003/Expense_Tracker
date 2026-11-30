@@ -40,7 +40,7 @@
                 if (!confirm('Delete user ' + u.email + '? This will permanently remove the account and associated data.')) return;
                 try{
                     const payload = { user_id: u.id };
-                    const r = await fetch('/Expense_Tracker/backend/delete_user.php', { method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+                    const r = await fetch('/Expense_Tracker/backend/delete_user.php', { method:'POST', credentials: 'same-origin', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
                     const jr = await r.json();
                     if (jr && jr.success){
                         // remove from local array and re-render

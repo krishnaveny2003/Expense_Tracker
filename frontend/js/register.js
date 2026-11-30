@@ -40,9 +40,9 @@ registerBtn.addEventListener("click", async function(event){
         const res = await fetch('/Expense_Tracker/backend/register.php', {
             method: 'POST',
                     credentials: 'same-origin',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ username, email, password })
-                });
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ username, email, password })
+                        });
         const data = await res.json();
         if(data.success){
             alert('Registration Successful!');

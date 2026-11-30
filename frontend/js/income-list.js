@@ -70,14 +70,14 @@ function displaySavings() {
         if (!confirm("Delete this income?")) return;
         try {
           const res = await fetch(
-            "/Expense_Tracker/backend/delete_saving.php",
-            {
-              method: "POST",
-              credentials: "same-origin",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ id: item.id }),
-            },
-          );
+                      "/Expense_Tracker/backend/delete_saving.php",
+                      {
+                        method: "POST",
+                        credentials: 'same-origin',
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ id: item.id }),
+                      }
+                    );
           const data = await res.json();
           if (data.success) {
             savings.splice(idx, 1);
@@ -143,7 +143,7 @@ function openEditModal(item, idx) {
     try {
       const res = await fetch("/Expense_Tracker/backend/update_saving.php", {
         method: "POST",
-        credentials: "same-origin",
+        credentials: 'same-origin',
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updated),
       });
@@ -163,9 +163,7 @@ function openEditModal(item, idx) {
 
 async function loadSavings() {
   try {
-    const res = await fetch("/Expense_Tracker/backend/get_income.php", {
-      credentials: "same-origin",
-    });
+    const res = await fetch("/Expense_Tracker/backend/get_income.php", { credentials: 'same-origin' });
     const data = await res.json();
     if (data.success) {
       savings = data.income || [];

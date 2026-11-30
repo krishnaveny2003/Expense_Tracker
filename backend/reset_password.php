@@ -20,7 +20,6 @@ try {
 
     $expires_at = strtotime($row['expires_at']);
     if ($expires_at < time()) {
-        // delete expired token
         $stmt = $pdo->prepare('DELETE FROM password_resets WHERE id = ?');
         $stmt->execute([$row['id']]);
         json_response(['success' => false, 'error' => 'Token expired']);
@@ -31,11 +30,12 @@ try {
     function pw_checks($p){
         $checks = [];
         $checks['length'] = (mb_strlen($p) >= 8);
-        $checks['upper'] = preg_match('/[A-Z]/', $p);
-        $checks['lower'] = preg_match('/[a-z]/', $p);
-        $checks['digit'] = preg_match('/[0-9]/', $p);
-        $checks['special'] = preg_match('/[!@#\\$%\\^&\\*()_+\-=\[\]{};:\\"\\'\\\\|,.<>\/?`~]/', $p);
-        $checks['nospace'] = !preg_match('/\s/', $p);
+        $checks['upper'] = preg_match('/[A-Z]/', $p) === 1;
+        $checks['lower'] = preg_match('/[a-z]/', $p) === 1;
+        $checks['digit'] = preg_match('/[0-9]/', $p) === 1;
+        // require at least one special character (non-word, non-space)
+        $checks['special'] = preg_match('/[^\\w\\s]/', $p) === 1;
+        $checks['nospace'] = !preg_match('/\\s/', $p);
         return $checks;
     }
     $checks = pw_checks($new_password);

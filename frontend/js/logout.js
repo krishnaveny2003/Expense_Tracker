@@ -3,7 +3,8 @@
 async function startLogout(){
     // Call backend logout to destroy session
     try {
-        await fetch('/Expense_Tracker/backend/logout.php', { method: 'POST', credentials: 'same-origin' });
+        // call backend logout to destroy session cookie
+        try { await fetch('/Expense_Tracker/backend/logout.php', { method: 'POST', credentials: 'same-origin' }); } catch(e) {}
     } catch (e) {
         // ignore network errors
     }

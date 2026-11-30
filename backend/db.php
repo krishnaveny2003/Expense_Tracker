@@ -3,7 +3,7 @@ session_start();
 // db.php - connects to MySQL and ensures database exists
 $DB_HOST = '127.0.0.1';
 $DB_USER = 'root';
-$DB_PASS = 'Studyheist10@';
+$DB_PASS = '';
 $DB_NAME = 'expense_tracker';
 
 try {

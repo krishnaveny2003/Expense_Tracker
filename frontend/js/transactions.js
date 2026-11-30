@@ -89,7 +89,7 @@ async function deleteTransaction(index){
     try {
         const res = await fetch('/Expense_Tracker/backend/delete_expense.php', {
             method: 'POST',
-                    credentials: 'same-origin',
+            credentials: 'same-origin',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ id: expense.id })
                 });
@@ -281,11 +281,11 @@ async function renderBudgetAlerts(){
                 // persist dismissal server-side
                 try {
                     const r = await fetch('/Expense_Tracker/backend/dismiss_budget_alert.php', {
-                        method: 'POST',
-                        credentials: 'same-origin',
-                        headers: {'Content-Type':'application/json'},
-                        body: JSON.stringify({ category: a.category, month })
-                    });
+                                            method: 'POST',
+                                            credentials: 'same-origin',
+                                            headers: {'Content-Type':'application/json'},
+                                            body: JSON.stringify({ category: a.category, month })
+                                        });
                     const jr = await r.json();
                     if (jr && jr.success) {
                         div.remove();
@@ -342,7 +342,7 @@ async function loadBudgets(){
 async function loadExpenses(){
     try {
         // cache-bust to avoid 304 Not Modified responses from browser cache
-        const res = await fetch('/Expense_Tracker/backend/get_expenses.php?t=' + Date.now(), { credentials: 'same-origin', cache: 'no-store' });
+        const res = await fetch('/Expense_Tracker/backend/get_expenses.php?t=' + Date.now(), { cache: 'no-store', credentials: 'same-origin' });
         console.debug('get_expenses status', res.status);
         const text = await res.text();
         console.debug('get_expenses body', text);
@@ -462,10 +462,10 @@ async function openBudgetModal(){
         try {
             const res = await fetch('/Expense_Tracker/backend/set_budgets_bulk.php', {
                 method: 'POST',
-                credentials: 'same-origin',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({ budgets: payload })
-            });
+                            credentials: 'same-origin',
+                            headers: {'Content-Type': 'application/json'},
+                            body: JSON.stringify({ budgets: payload })
+                        });
             const result = await res.json();
             if (!result || result.success === false) {
                 console.error('Bulk save failed', result);

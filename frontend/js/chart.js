@@ -36,7 +36,7 @@
         const t = Date.now();
         const [resExp, resSav] = await Promise.all([
             fetch('/Expense_Tracker/backend/get_expenses.php?t='+t, { credentials: 'same-origin', cache: 'no-store' }),
-            fetch('/Expense_Tracker/backend/get_income.php?t='+t, { credentials: 'same-origin', cache: 'no-store' })
+                        fetch('/Expense_Tracker/backend/get_income.php?t='+t, { credentials: 'same-origin', cache: 'no-store' })
         ]);
         const [dataExp, dataSav] = await Promise.all([resExp.json().catch(()=>({success:false})), resSav.json().catch(()=>({success:false}))]);
         if (dataExp && dataExp.success) expenses = dataExp.expenses || [];
